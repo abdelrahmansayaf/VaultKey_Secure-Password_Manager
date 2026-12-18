@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>VaultKey | Secure Login</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body class="auth-page"><main class="auth-card">
+<div class="brand"><div class="brand-icon">✦</div><span>Vault<span class="accent">Key</span></span></div>
+<div class="eyebrow">PERSONAL SECURITY VAULT</div>
+<h1>{{ "Create your vault" if setup else "Welcome back" }}</h1>
+<p class="muted">{{ "Set a strong master password to protect your saved credentials." if setup else "Unlock your encrypted password collection." }}</p>
+{% with messages = get_flashed_messages(with_categories=true) %}{% for category, message in messages %}<div class="alert {{ category }}">{{ message }}</div>{% endfor %}{% endwith %}
+<form method="post">
+<label for="master_password">Master password</label><input id="master_password" name="master_password" type="password" minlength="10" required autofocus placeholder="At least 10 characters">
+{% if setup %}<small>Use a unique passphrase you can remember. It cannot be recovered if lost.</small>{% endif %}
+<button class="primary full" type="submit">{{ "Create secure vault" if setup else "Unlock vault" }} <span>→</span></button>
+</form>
+<div class="security-note"><span>▣</span> AES-256-GCM encryption · PBKDF2-HMAC-SHA256</div>
+</main><footer>VaultKey · Cryptography course project</footer></body></html>
